@@ -34,7 +34,7 @@ The others do : a b -> (a `operator` b)
 
 ## Comments:
 
-Comments are written inside `(` and `)`. They won't grt evaluated.
+Comments are written inside `(` and `)`. They won't get evaluated.
 
 for example: `(this is a comment)`
 
@@ -78,25 +78,25 @@ now we can use it like this: `5 square (pushes 25 to stack)`
 
 `!` to store a value at a key : `(value) (key) !`
 
-for example : `10 3 !`
+for example: `10 3 !`
 
 this stores the value 10 at address/key 3 
 
 `@` to fetch data at a key : `(key) @`
 
-for example : `3 @`
+for example: `3 @`
 
 this will push 10 in our case
 
 `nxt` to increment the value at key 1 by 1 and push new value (use as a pointer of some sort)
 
-for example : `5 nxt !`
+for example: `5 nxt !`
 
 Initially, value of key 1 is 1. `nxt` changed it to 2. Now we are storing value 5 at key 2
 
 we can change value of key 1 to anything and make `nxt` increment from there
 
-for example : `50 1 ! (store 50 at key 1) 100 nxt !`
+for example: `50 1 ! (store 50 at key 1) 100 nxt !`
 
 we changed value of key 1 to 50. now, we are storing value 100 at key 51
 
