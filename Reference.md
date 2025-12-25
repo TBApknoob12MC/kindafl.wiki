@@ -30,6 +30,8 @@ The others do: a b -> (a `operator` b)
 
 `cat` does: a b -> (a..b) -> concat two strings
 
+`rgsc`(IGNORE!): special word to make tmp_ vars to start back from 1 
+
 `d` and `m`: prints the data in stack and mem respectively, non-destructive (`dump` & `mem` pushes it to stack as a string)
 
 ## Comments:
@@ -91,6 +93,14 @@ this will push 10 in our case
 if you don't want to set memory addresses manually, you can use variables: `::var (name) ||` (you will soon know why it looks so bad)
 
 now store a val or get its val just like before: `(val) (name) !` and `(name) @`
+
+## I/O
+
+we can write data to files with `write`: `(data) (filename) write`
+
+`read` to read from a file and push its contents: `(filename) read`
+
+to obtain user input and push it to stack, use `numin` if it's a number or `strin` if it's a string
 
 ## Including other files
 
