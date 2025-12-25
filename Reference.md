@@ -18,6 +18,7 @@ They are: `+`, `-`, `*`, `/`, `%`, `=`, `>`, `<`, `and`, `or`, `not`
 
 The others do: a b -> (a `operator` b)
 
+Tip: Because kfl uses a "Virtual Stack" (vstack) during compilation, code like `1 2 +` doesn't actually exist at runtime! The compiler is smart enough to just put `3` in your Lua code.
 `.` does: a -> nothing , then print(a)
 
 `dup` does: a -> a a
@@ -30,7 +31,7 @@ The others do: a b -> (a `operator` b)
 
 `cat` does: a b -> (a..b) -> concat two strings
 
-`rgsc`(IGNORE!): special word to make tmp_ vars to start back from 1 
+`rgsc`(INTERNAL: ignore for most of the time): reset compiler's internal local variable counter back to 1
 
 `d` and `m`: prints the data in stack and mem respectively, non-destructive (`dump` & `mem` pushes it to stack as a string)
 
@@ -48,7 +49,7 @@ for example: `10 1 do i ;`
 
 here, `i` is a special word that pushes the current number in a loop.
 
-begin..until is the repeat until loop: `begin (body,  (condition) ) until`
+begin..until is the repeat until loop: `begin (body, condition) until`
 
 for example: `1 begin 1 + dup 5 = until`
 
@@ -112,6 +113,22 @@ to include a lua file: `l"(name)"`
 
 for example: `l"std"`
 
+with this, if you define a function in the lua file, you can run them just by typing its name - enabling interop with lua
+
+for example:
+
+```lua
+--file.lua
+function hello_world()
+  stack[#stack+1] = "Hello, world!" --push to stack
+end
+```
+```
+m"std" (load standard library)
+l"file" (load our file)
+hello_world (this will push hello world to stack)
+```
+
 ## Quotations (anonymous words/functions)
 
 they are blocks of code pushed to stack that can be executed later with `exec`
@@ -148,6 +165,10 @@ for example (assume stack is : 5 6): `<{ x y ?  y x - }>`
 
 here x becomes 5 and y becomes 6 then we push y then x and subtract x from y (y - x -> 6 - 5) 
 
+one thing is that, the variable order with respect to top of stack iss right to left
+
+that is, in `1 2 3 <{ a b c ? (body) }>` c is top of stack (3), b is the one below c (2), and a is below b (1) -> `a:1,b:2,c:3`
+
 ## Metaprogramming (macros)
 
 macros are like words, but they get replaced by their content at compile time. Also, they can take arguments
@@ -166,8 +187,12 @@ in our example: `::macro_with_args 3 | 4 ||`
 
 here, `#1` and `#2` gets replaced with 3 and 4 and gets added (3 4 +)
 
-`r:` is a powerful yet dangerous feature that runs a lua code at compile time and then compiles what it returns
+we have c-style `#ifdef` too: `x? (macro_name) (compiled if macro exists) el (compiled if macro doesn't exist) fi`
 
-for example: `r: return " 1 2 + ;`
+for example(assume macro `mac_name` exists): `x? mac_name 1 2 + el s"This part won't get compiled" fi`
 
-here, the lua code returns `1 2 +` which gets compiled
+`r:` is a powerful yet dangerous feature that runs a lua code at compile time and then compiles what it returns (it has access to the compiler's env as `self` too so you can even modify the compiler)
+
+for example: `r: return "1 2 +" ;`
+
+here, the lua code returns `1 2 +` which itself gets compiled
