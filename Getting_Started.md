@@ -25,7 +25,7 @@ change the `lua` command according to your version.
 
 ## Quickstart
 
-Now type : `l"std"`
+Now type : `m"std"`
 
 Similar to the `#include` directive in C, this includes the standard library which is necessary for conpiling.
 

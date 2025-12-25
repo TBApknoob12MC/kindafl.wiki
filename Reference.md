@@ -2,7 +2,7 @@
 
 ## Numbers and strings
 
-numbers : `1`,`2` etc; `0.5`, `1.3333` etc
+numbers: `1`,`2` etc; `0.5`, `1.3333` etc
 
 they push their value to stack
 
@@ -12,25 +12,25 @@ thet push the value inside the quotes to stack
 
 ## Arithmetic and boolean operators
 
-They are : `+`, `-`, `*`, `/`, `%`, `=`, `>`, `<`, `and`, `or`, `not`
+They are: `+`, `-`, `*`, `/`, `%`, `=`, `>`, `<`, `and`, `or`, `not`
 
-`not` does : a -> (not a)
+`not` does: a -> (not a)
 
-The others do : a b -> (a `operator` b)
+The others do: a b -> (a `operator` b)
 
-`.` does : a -> nothing , then print(a)
+`.` does: a -> nothing , then print(a)
 
-`dup` does : a -> a a
+`dup` does: a -> a a
 
-`over` does : a b -> a b a (duplicates second 2nd top value)
+`over` does: a b -> a b a (duplicates second 2nd top value)
 
-`swap` does : a b -> b a
+`swap` does: a b -> b a
 
-`drop` does : a -> nothing
+`drop` does: a -> nothing
 
-`cat` does : a b -> (a..b) -> concat two strings
+`cat` does: a b -> (a..b) -> concat two strings
 
-`d` and `m` : prints the data in stack and mem respectively, non-destructive (`dump` & `mem` pushes it to stack as a string)
+`d` and `m`: prints the data in stack and mem respectively, non-destructive (`dump` & `mem` pushes it to stack as a string)
 
 ## Comments:
 
@@ -54,7 +54,7 @@ it pushes 1, starts loop, adds 1 to the top of stack, duplicate it, check whethe
 
 to break it, use `br`
 
-## conditionals
+## Conditionals
 
 `if` (and `else` -> optional) is like: `(condition) if (if_body) else (else_body) ;`
 
@@ -76,14 +76,88 @@ now we can use it like this: `5 square (pushes 25 to stack)`
 
 ## Memory table
 
-`!` to store a value at a key : `(value) (key) !`
+`!` to store a value at a key: `(value) (key) !`
 
 for example: `10 3 !`
 
 this stores the value 10 at address/key 3 
 
-`@` to fetch data at a key : `(key) @`
+`@` to fetch data at a key: `(key) @`
 
 for example: `3 @`
 
 this will push 10 in our case
+
+if you don't want to set memory addresses manually, you can use variables: `::var (name) ||` (you will soon know why it looks so bad)
+
+now store a val or get its val just like before: `(val) (name) !` and `(name) @`
+
+## Including other files
+
+to include another kfl file: `m"(name)"`
+
+for example: `m"std"`
+
+to include a lua file: `l"(name)"`
+
+for example: `l"std"`
+
+## Quotations (anonymous words/functions)
+
+they are blocks of code pushed to stack that can be executed later with `exec`
+
+we can make one with: `[ (body) ]`
+
+for example: `[ 1 2 + ]`
+
+to execute them, use `exec`
+
+because of these, we have certain combinators - words that work on quotations
+
+`bi` does: val quot1 quot2 -> quot1(val) quot2(val)
+
+like this: `5 [ 2 * ] [ 3 + ] bi` -> 10 8
+
+`cond` is an `if` that uses quotations: `(condition) (quotation that runs if true) (quotation that runs if false) cond`
+
+for example: `5 5 = [ s"true" . ] [ s"this won't run" . ] cond`
+
+`times` takes a quotation and run it `n` times: `(number) (quotation) times`
+
+for example: `5 [ 2 3 ] times`
+
+this executes `[ 2 3 ]` 5 times
+
+## Scoped blocks
+
+these are used to reduce stack juggling (repeated use of `over`, `swap`, `dup` etc)
+
+they are like: `<{ (vars) ? (body) }>`
+
+for example (assume stack is : 5 6): `<{ x y ?  y x - }>`
+
+here x becomes 5 and y becomes 6 then we push y then x and subtract x from y (y - x -> 6 - 5) 
+
+## Metaprogramming (macros)
+
+macros are like words, but they get replaced by their content at compile time. Also, they can take arguments
+
+a macro can be defined like (no space between `x:` and name ): `x:(name) (body) ;`
+
+arg-less example: `x:macro 1 2 + ;`
+
+we can now use it as `macro` and it will get replaced by `1 2 +` which gets compiled
+
+for macro with arguments, we can position them like `#1`, `#2`, `#3` etc: `x:macro_with_args #1 #2 + ;`
+
+to call macros with args: `::(name) (arg1) | (arg2) | (arg3) ||`
+
+in our example: `::macro_with_args 3 | 4 ||`
+
+here, `#1` and `#2` gets replaced with 3 and 4 and gets added (3 4 +)
+
+`r:` is a powerful yet dangerous feature that runs a lua code at compile time and then compiles what it returns
+
+for example: `r: return " 1 2 + ;`
+
+here, the lua code returns `1 2 +` which gets compiled
