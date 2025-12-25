@@ -87,16 +87,3 @@ this stores the value 10 at address/key 3
 for example: `3 @`
 
 this will push 10 in our case
-
-`nxt` to increment the value at key 1 by 1 and push new value (use as a pointer of some sort)
-
-for example: `5 nxt !`
-
-Initially, value of key 1 is 1. `nxt` changed it to 2. Now we are storing value 5 at key 2
-
-we can change value of key 1 to anything and make `nxt` increment from there
-
-for example: `50 1 ! (store 50 at key 1) 100 nxt !`
-
-we changed value of key 1 to 50. now, we are storing value 100 at key 51
-
