@@ -19,6 +19,7 @@ They are: `+`, `-`, `*`, `/`, `%`, `=`, `>`, `<`, `and`, `or`, `not`
 The others do: a b -> (a `operator` b)
 
 Tip: Because kfl uses a "Virtual Stack" (vstack) during compilation, code like `1 2 +` doesn't actually exist at runtime! The compiler is smart enough to just put `3` in your Lua code.
+
 `.` does: a -> nothing , then print(a)
 
 `dup` does: a -> a a
@@ -123,6 +124,7 @@ function hello_world()
   stack[#stack+1] = "Hello, world!" --push to stack
 end
 ```
+
 ```
 m"std" (load standard library)
 l"file" (load our file)
@@ -154,6 +156,22 @@ for example: `5 5 = [ s"true" . ] [ s"this won't run" . ] cond`
 for example: `5 [ 2 3 ] times`
 
 this executes `[ 2 3 ]` 5 times
+
+`curry` makes a new quotation by taking a value on stack and appending a quotation: `(value) (quotation) curry`
+
+for example: `10 [ 2 * ] curry`
+
+makes a new quotation: `[ 10 [ 2 * ] exec ]`
+
+this quotation pushes 10 and a quotation and immediately executes that
+
+`comb` is similar. here, it appends a quotation to another: `(quotation) (quotation) comb`
+
+for example: `[ 1 2 3 ] [ + + ] comb`
+
+makes a new quotation: `[ [ 1 2 3 ] exec [ + + ] exec ]`
+
+this pushes first quotation and immediately runs it followed by the second
 
 ## Scoped blocks
 
