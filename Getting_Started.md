@@ -6,8 +6,12 @@ In order to try kfl, we need to set it up
 
 Before that, make sure you have **Lua5.2 or above** on your system (meaning, Luajit won't work).
 
-Now, just clone the repo and move to that folder:
+If you have [prefixell](https://github.com/TBApknoob12MC/prefixell.git) installed, just do:
+```bash
+prefixell pkg add gh:TBApknoob12MC/kindafl -g
+```
 
+Or, just clone the repo and change dir to that folder:
 ```bash
 git clone https://github.com/TBApknoob12MC/kindafl.git
 cd kindafl
