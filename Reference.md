@@ -214,3 +214,31 @@ for example(assume macro `mac_name` exists): `x? mac_name 1 2 + el s"This part w
 for example: `r: return "1 2 +" ;`
 
 here, the lua code returns `1 2 +` which itself gets compiled
+
+## Requiring lua files and making them stack compatible
+
+if you don't want to bundle lua files into final compiled lua file using `l""`, you can use `use` which is basically `require()` with extra steps:
+```
+s"luafile" s"lf" use
+```
+
+this basically imports a lua module named `luafile.lua` as `lf`
+
+but these functions havr no guarantee to gaf about the stack.
+
+So, in order to actually use stuff, we will need to have a definition (kinda like ffi but for standard lua functions):
+```
+d:lf.funcname a3 ;
+```
+
+here, we define that the function `lf.funcname` takes in 3 arguments from stack (arg1 -> topmost element,arg2 -> below it, and so on).
+
+This function will push its return values to stack (if only one return, then: top of stack; if more than one, then: return 1 -> deep in stack, final return value -> topmost)
+
+we can even use it to make imterfaces for lua built-in functions like `math.min`, `os.execute`, `print` etc.
+
+Lets do a `print` example:
+```
+d:print a1 ;
+s"Hello, world!" print
+```
